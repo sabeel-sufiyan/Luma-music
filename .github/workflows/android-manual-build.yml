@@ -1,0 +1,92 @@
+name: Android Manual Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Build mode'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Manual ${{ github.event.inputs.mode }} build
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK and Android toolchain
+        uses: ./.github/actions/setup
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Validate Gradle wrapper
+        run: ./gradlew --version
+        working-directory: source
+
+      - name: Build debug APK
+        if: github.event.inputs.mode == 'debug'
+        run: ./gradlew :app:assembleDebug --stacktrace
+        working-directory: source
+
+      - name: Build release APK
+        if: github.event.inputs.mode == 'release'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for value in \
+            "${ANDROID_KEYSTORE_BASE64}" \
+            "${ANDROID_KEYSTORE_PASSWORD}" \
+            "${ANDROID_KEY_ALIAS}" \
+            "${ANDROID_KEY_PASSWORD}"; do
+            if [ -z "${value}" ]; then
+              echo "::error::Release signing is not configured. Set the ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD repository secrets before building a release."
+              missing=1
+            fi
+          done
+          if [ "${missing}" = "1" ]; then
+            exit 1
+          fi
+          echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "$RUNNER_TEMP/luma-release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/luma-release.jks" \
+            "${ANDROID_KEYSTORE_PASSWORD}" \
+            "${ANDROID_KEY_ALIAS}" \
+            "${ANDROID_KEY_PASSWORD}" > keystore.properties
+          ./gradlew :app:assembleRelease -Pluma.allAbis=true --stacktrace
+
+      - name: Upload debug APK artifact
+        if: github.event.inputs.mode == 'debug'
+        uses: actions/upload-artifact@v7
+        with:
+          name: luma-manual-debug-${{ github.sha }}
+          path: source/app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload release APK artifact
+        if: github.event.inputs.mode == 'release'
+        uses: actions/upload-artifact@v7
+        with:
+          name: luma-manual-release-${{ github.sha }}
+          path: source/app/build/outputs/apk/release/*.apk
+          retention-days: 7
+          if-no-files-found: error

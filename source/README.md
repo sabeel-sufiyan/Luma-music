@@ -1,152 +1,143 @@
 <p align="center">
-  <img src="docs/luma.png" width="120" alt="Luma Music">
+  <img src="docs/luma.png" width="140" alt="Luma Music">
 </p>
 
-<h1 align="center">Luma Music</h1>
+# Luma Music
 
-<p align="center"><em>Music, beautifully fluid.</em></p>
+**Music, beautifully fluid.**
 
-<p align="center">
-  <a href="https://github.com/sufiyan-sabeel/luma/releases/latest"><img src="https://img.shields.io/github/v/release/sufiyan-sabeel/luma?label=release" alt="Latest release"></a>
-  <a href="https://github.com/sufiyan-sabeel/luma/issues"><img src="https://img.shields.io/github/issues/sufiyan-sabeel/luma" alt="Issues"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/sufiyan-sabeel/luma" alt="Licence"></a>
-</p>
+Luma Music is a free, open-source Android music client for **Spotify Premium** and **YouTube Music**, built around a Liquid Glass interface. It is a rebranded fork of [Square](https://github.com/Lelonio/Square) by [Lelonio](https://github.com/Lelonio), maintained by **Umaiz Sufiyan**.
 
-Luma is a free, open-source Android music client for **Spotify Premium** and **YouTube Music**, built around a Liquid Glass interface: AMOLED dark surfaces, translucent glass layers, real background blur, and album artwork presented as the thing the app is about rather than as a thumbnail.
-
-It is a fork of [Square](https://github.com/Lelonio/Square) by [Lelonio](https://github.com/Lelonio), rebranded and maintained by **Umaiz Sufiyan**. Every feature of the upstream application is preserved; nothing was removed to make the rebranding easier.
-
----
+The upstream feature set is preserved. The identity, interface and distribution are Luma's own.
 
 ## Features
 
-**Playback**
-- Spotify playback through a re-implementation of Spotify's own protocol, so no Spotify app is required
-- YouTube Music playback, including a Web Playback SDK path for accounts the default player refuses
-- Local music files from the device library
-- Background playback, media notifications, Bluetooth and headset controls
-- Queue management, shuffle, repeat, smart shuffle
-- Independent speed and pitch controls, a Stretch engine, reverb and effect presets
-- Per-output equalizer with its own curve for each audio device
-- Sleep timer, playback history, recap statistics
+### Interface
 
-**Library and discovery**
-- Albums, artists, playlists, liked songs, downloads and offline playback
-- Search across both backends, with search history
-- New releases from the artists you follow
-- Per-playlist sorting, reorderable queue
-- Spotify Connect: Luma appears as a device other clients can transfer to
+- Liquid Glass design: frosted glass layers, real background blur, refraction and shape morphing.
+- AMOLED dark surfaces with translucent glass layers.
+- Graceful fallback below the shader's supported version.
 
-**Lyrics**
-- Synced and unsynced lyrics, karaoke highlighting, translation and pronunciation
-- Credits: performers, writers, producers
+### Playback
 
-**Interface**
-- AMOLED dark Liquid Glass design: frosted layers, fine borders, refraction, morphing shapes
-- Home-screen widgets at several sizes, including a themed monochrome form
-- Picture-in-picture mini player
-- 13 languages, RTL support, accessibility labelling throughout
+- Spotify Premium playback through a re-implementation of the Spotify protocol, backed by a vendored Rust engine.
+- YouTube Music playback, including the Web Playback SDK path for accounts the default player does not serve.
+- Local device library playback.
+- Background playback, media notifications, Bluetooth and headset controls.
+- Queue management, shuffle, repeat, smart shuffle and crossfade.
+- Independent speed and pitch control, reverb and effect presets, per-output equalizer, sleep timer.
+- Playback history and recap.
+
+### Library and discovery
+
+- Albums, artists, playlists, liked songs, downloads and offline playback.
+- New releases from followed artists.
+- Search across the supported backends, with history.
+
+### Lyrics
+
+- Synced and unsynced lyrics, karaoke highlighting, translation, pronunciation and credits.
 
 ## Screenshots
 
-Screenshots of the Luma build are not included in this archive. The images under `docs/screenshots` in the upstream project show the pre-rebrand interface and were removed rather than shipped as Luma's; the store listing carries none either. Captures will be added once a build of this fork has been run on a device — see [BUILD_REPORT.md](BUILD_REPORT.md) for why that has not happened yet.
+No screenshots of the running application are included in this repository yet.
+
+When captures are added, they will live in `docs/screenshots/`, for example:
+
+```text
+docs/screenshots/
+  01-home.png
+  02-library.png
+  03-player.png
+```
+
+Add captures from a real device or emulator and keep them current; do not add placeholder images.
+
+The application icon is at [`docs/luma.png`](docs/luma.png).
+
+## Download
+
+Luma distributes itself through its own GitHub Releases. The Play Store is not a distribution channel for it.
+
+- Latest release: <https://github.com/sabeel-sufiyan/Luma-music/releases/latest>
+- Releases page: <https://github.com/sabeel-sufiyan/Luma-music/releases>
+- Release endpoint used by the in-app updater: <https://api.github.com/repos/sabeel-sufiyan/Luma-music/releases/latest>
+
+Each release carries the APK files and a checksum file:
+
+- `Luma-v<version>-arm64.apk`
+- `Luma-v<version>-universal.apk`
+- `SHA256SUMS.txt`
 
 ## Installation
 
-### From a release
+1. Download the ARM64 APK (or the universal APK) from the latest release.
+2. Open the file. Android asks to allow installs from the browser or file manager if that has not been allowed.
+3. Confirm the install.
 
-1. Download the APK for your device from the [latest release](https://github.com/sufiyan-sabeel/luma/releases/latest).
-   - `luma-<version>-arm64-v8a.apk` — every phone made in the last decade.
-   - `luma-<version>-armeabi-v7a.apk` — pre-2015 hardware.
-   - `luma-<version>-universal.apk` — if you do not know which.
-2. Open it. Android will ask you to allow installs from your browser or file manager.
-3. Luma updates itself: it re-implements Spotify's protocol, so the Play Store is not a distribution channel for it. The app checks its own releases and asks before installing.
+Requirements:
+
+- Android 8.0 (API 26) or newer.
+- An ARM64 device for the 64-bit build; the universal APK covers other configurations.
+- Spotify Premium for Spotify playback. A free account can sign in, but Spotify does not stream to a client of this kind.
+
+## Automatic updates
+
+Luma ships an update mechanism that checks its own GitHub Releases for a newer version and offers to install it over the current build.
+
+- The update source is exclusively the project's own GitHub repository.
+- The installed version is compared against the offered one, numerically, with pre-release ordering.
+- Installing an update is handed to Android's own installer and confirmed by the user; Android itself refuses an update signed with a different key than the installed build.
+
+## Building from source
 
 ### Requirements
 
-- Android 8.0 (API 26) or newer
-- **Spotify Premium** for Spotify playback. A free account can sign in, but Spotify does not stream to a client of this kind.
-- A Spotify developer application (free to create) for the Spotify backend. Setup is in-app: Luma walks through creating one and pasting its client ID.
-
-## Building
-
-```bash
-git clone https://github.com/sufiyan-sabeel/luma.git
-cd luma
-./gradlew :app:assembleDebug
-```
-
-The debug APK lands in `app/build/outputs/apk/debug/`. A release build needs a keystore — see [docs/BUILDING.md](docs/BUILDING.md).
-
-The full toolchain, in the versions this project is configured for:
-
 | Requirement | Version |
 | --- | --- |
-| JDK | 17 or newer |
+| JDK | 17 or newer (CI uses 21) |
 | Gradle | 9.3.0 (via the wrapper) |
 | Android Gradle Plugin | 8.13.2 |
 | Kotlin | 2.3.21 |
 | compileSdk / targetSdk / minSdk | 37 / 35 / 26 |
 | NDK | 28.2.13676358 |
 | Rust | stable, with `cargo-ndk` and the `aarch64-linux-android` target |
-| CMake | as shipped with the NDK (for Bungee) |
+| CMake | 3.22.1 (as shipped with the NDK) |
 
-The Rust core and the Bungee audio stretcher are built by Gradle; there is no separate step.
+### Commands
 
-### Supported Android versions and architectures
+```bash
+git clone https://github.com/sabeel-sufiyan/Luma-music.git
+cd Luma-music/source
+./gradlew :app:assembleDebug
+```
 
-- **Android 8.0 (API 26)** and newer; targets API 35.
-- **ABIs:** `arm64-v8a` by default. `armeabi-v7a` and a universal APK are produced when the build is passed `-Pluma.allAbis=true`, which both GitHub workflows do.
+Release builds need the release keystore; see [docs/BUILDING.md](docs/BUILDING.md).
 
-## Dependencies
-
-The short version: Jetpack Compose, Media3, Kotlin coroutines and serialization, OkHttp and Retrofit, Ktor, Coil, NewPipeExtractor (YouTube Music), librespot (Spotify, vendored Rust), Bungee (audio stretching, MPL-2.0), AndroidLiquidGlass (the glass renderer), Phosphor Icons, and Spicy Lyrics (AGPL-3.0). Versions are pinned in [`gradle/libs.versions.toml`](gradle/libs.versions.toml); licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and inside the app under Settings → About → Licences.
-
-## Privacy
-
-- No analytics, no telemetry, no crash reporting service, no advertising SDK.
-- Credentials are stored on the device in encrypted storage (`androidx.security`), never in this repository and never on a server of ours: there is no server of ours.
-- Spotify and YouTube requests go to Spotify, Google and YouTube directly, from the phone.
-- The optional Spotify Web Playback mode loads Spotify's official SDK into a WebView at runtime; it is not bundled in the APK.
-- A crash report is written locally and sent only if you tap Send, and it is scrubbed of your account first.
-
-## Licence
-
-Luma is distributed under the **GNU General Public License, version 3 or later** (`GPL-3.0-or-later`), inherited from Square. The full text is in [LICENSE](LICENSE) and [LICENSES/](LICENSES/).
-
-Some components carry their own terms, which are not replaced by the above:
-
-- **Spicy Lyrics** (the lyrics animation) — **AGPL-3.0**
-- **Bungee** (time-stretching) — **MPL-2.0**
-- **librespot** (vendored) — **MIT**
-- The Soloist runtime libraries — **LGPL-2.1-or-later** and **GPL-3.0 with the GCC Runtime Library Exception**
-
-If you distribute a modified Luma, the GPL requires you to make the corresponding source available under the same licence, and to keep the upstream copyright notices. Removing the attribution to Lelonio or to any third-party author is not permitted by the licence this project is distributed under.
-
-## Third-party acknowledgements
-
-- **[Lelonio](https://github.com/Lelonio)** — author of Square, the project Luma is forked from. The overwhelming majority of this codebase is theirs.
-- **[librespot](https://github.com/librespot-org/librespot)** — the Spotify protocol implementation, vendored under `native/vendor`.
-- **[NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor)** — YouTube extraction.
-- **[Bungee](https://github.com/DistoStitch/Bungee)** — time-stretching and pitch-shifting.
-- **[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)** — the glass rendering layer.
-- **[Phosphor Icons](https://phosphoricons.com)** — iconography.
-- **[Spicy Lyrics](https://github.com/Spikerko/spicy-lyrics)** — the lyrics animation, ported to Compose by [@donutnotnut](https://github.com/donutnotnut).
-
-The complete list, with licences and the files that carry them, is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## Developer
-
-**Umaiz Sufiyan** — independent student developer building open-source software.
-
-- GitHub: [@sufiyan-sabeel](https://github.com/sufiyan-sabeel)
-- Project: [sufiyan-sabeel/luma](https://github.com/sufiyan-sabeel/luma)
+```bash
+./gradlew :app:assembleRelease -Pluma.allAbis=true
+```
 
 ## Contributing
 
-- **Something broken:** [open an issue](https://github.com/sufiyan-sabeel/luma/issues). If the app closed or froze, attach a report from Settings → About → Save a report.
-- **A question:** [Discussions](https://github.com/sufiyan-sabeel/luma/discussions/categories/q-a).
-- **An idea:** [Discussions, Ideas](https://github.com/sufiyan-sabeel/luma/discussions/categories/ideas).
-- **Code:** fork, branch, and open a pull request. [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) describes the module layout and the parts of the codebase that are easy to get wrong.
+Issues and pull requests are welcome at the [repository issue tracker](https://github.com/sabeel-sufiyan/Luma-music/issues/new/choose).
 
-Luma is not affiliated with, endorsed by, or sponsored by Spotify AB, Google LLC or YouTube. Spotify and YouTube Music are trademarks of their respective owners. Respect their terms of service: nothing here is intended to bypass a subscription or to grant access you have not paid for.
+Before opening a pull request, run the unit tests:
+
+```bash
+./gradlew :app:testDebugUnitTest
+```
+
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the module layout and the parts of the codebase that are easy to get wrong.
+
+## Licence
+
+Luma Music is distributed under the **GNU General Public License, version 3 or later**, with components under other licences (notably AGPL-3.0, MPL-2.0 and MIT) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [LICENSES](LICENSES/) directory.
+
+## Developer and support
+
+**Umaiz Sufiyan** — [GitHub](https://github.com/sabeel-sufiyan)
+
+- Source: <https://github.com/sabeel-sufiyan/Luma-music>
+- Releases: <https://github.com/sabeel-sufiyan/Luma-music/releases>
+- Issues: <https://github.com/sabeel-sufiyan/Luma-music/issues/new/choose>

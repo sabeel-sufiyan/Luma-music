@@ -1,0 +1,165 @@
+name: Android Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK and Android toolchain
+        uses: ./.github/actions/setup
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Validate Gradle wrapper
+        run: ./gradlew --version
+        working-directory: source
+
+      - name: Resolve release version
+        id: version
+        run: |
+          version_name="$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' source/app/build.gradle.kts | head -n 1)"
+          tag="v${version_name}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            tag="${GITHUB_REF_NAME}"
+          fi
+          if [ "v${version_name}" != "${tag}" ]; then
+            echo "::error::Tag ${tag} does not match versionName ${version_name} in source/app/build.gradle.kts"
+            exit 1
+          fi
+          version="${tag#v}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Check release signing secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=0
+          for value in \
+            "${ANDROID_KEYSTORE_BASE64}" \
+            "${ANDROID_KEYSTORE_PASSWORD}" \
+            "${ANDROID_KEY_ALIAS}" \
+            "${ANDROID_KEY_PASSWORD}"; do
+            if [ -z "${value}" ]; then
+              echo "::error::Release signing is not configured. Set the ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD repository secrets before publishing a release."
+              missing=1
+            fi
+          done
+          if [ "${missing}" = "1" ]; then
+            exit 1
+          fi
+
+      - name: Decode release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "$RUNNER_TEMP/luma-release.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$RUNNER_TEMP/luma-release.jks" \
+            "${ANDROID_KEYSTORE_PASSWORD}" \
+            "${ANDROID_KEY_ALIAS}" \
+            "${ANDROID_KEY_PASSWORD}" > source/keystore.properties
+
+      - name: Run unit tests
+        run: ./gradlew :app:testReleaseUnitTest --stacktrace
+        working-directory: source
+
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease -Pluma.allAbis=true --stacktrace
+        working-directory: source
+
+      - name: Verify APK signature
+        run: |
+          set -e
+          for abi in arm64-v8a universal; do
+            apk="source/app/build/outputs/apk/release/app-${abi}-release.apk"
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+          done
+
+      - name: Stage release assets
+        run: |
+          cp "source/app/build/outputs/apk/release/app-arm64-v8a-release.apk" "Luma-v${{ steps.version.outputs.version }}-arm64.apk"
+          cp "source/app/build/outputs/apk/release/app-universal-release.apk" "Luma-v${{ steps.version.outputs.version }}-universal.apk"
+          sha256sum \
+            "Luma-v${{ steps.version.outputs.version }}-arm64.apk" \
+            "Luma-v${{ steps.version.outputs.version }}-universal.apk" \
+            > "SHA256SUMS.txt"
+
+      - name: Write release notes
+        run: |
+          cat > release_notes.md <<EOF
+          # Luma Music v${{ steps.version.outputs.version }}
+
+          Music, beautifully fluid.
+
+          First release of Luma Music.
+
+          - Android 8.0 (API 26) or newer.
+          - ARM64 APK and universal APK attached to this release.
+          - SHA256SUMS.txt is attached; verify the download before installing.
+
+          See the release assets for the APK files.
+          EOF
+
+      - name: Publish GitHub release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=false
+          case "${TAG}" in
+            *alpha*|*beta*|*rc*|*pre*|*preview*) prerelease=true ;;
+          esac
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            gh release upload "${TAG}" --clobber \
+              "Luma-v${{ steps.version.outputs.version }}-arm64.apk" \
+              "Luma-v${{ steps.version.outputs.version }}-universal.apk" \
+              "SHA256SUMS.txt"
+            gh release edit "${TAG}" \
+              --title "Luma Music v${{ steps.version.outputs.version }}" \
+              --notes-file release_notes.md
+          else
+            args=(--title "Luma Music v${{ steps.version.outputs.version }}" --notes-file release_notes.md)
+            if [ "${prerelease}" = "true" ]; then
+              args+=(--prerelease)
+            fi
+            gh release create "${TAG}" "${args[@]}" \
+              "Luma-v${{ steps.version.outputs.version }}-arm64.apk" \
+              "Luma-v${{ steps.version.outputs.version }}-universal.apk" \
+              "SHA256SUMS.txt"
+          fi
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: luma-release-${{ steps.version.outputs.version }}-${{ github.sha }}
+          path: |
+            Luma-v${{ steps.version.outputs.version }}-arm64.apk
+            Luma-v${{ steps.version.outputs.version }}-universal.apk
+            SHA256SUMS.txt
+          retention-days: 7
+          if-no-files-found: error

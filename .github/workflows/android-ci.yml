@@ -1,0 +1,49 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Unit tests and debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK and Android toolchain
+        uses: ./.github/actions/setup
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Validate Gradle wrapper
+        run: ./gradlew --version
+        working-directory: source
+
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        working-directory: source
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+        working-directory: source
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: luma-debug-${{ github.sha }}
+          path: source/app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
