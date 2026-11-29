@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    The Luma wave, for the media notification.
+
+    White and flat on purpose: Android draws a notification's small icon as a
+    silhouette from its alpha channel alone, so any colour in here would be
+    thrown away. Traced from app/icon-src/luma-wave.svg, which is where the
+    app's own mark comes from.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M61.44,128.0 L63.52,127.7 L65.6,126.8 L67.68,125.36 L69.76,123.45 L71.84,121.18 L73.92,118.68 L76.0,116.09 L78.08,113.56 L80.16,111.24 L82.24,109.29 L84.32,107.85 L86.4,107.03 L88.48,106.94 L90.56,107.63 L92.64,109.16 L94.72,111.51 L96.8,114.65 L98.88,118.52 L100.96,123.01 L103.04,128.0 L105.12,133.32 L107.2,138.81 L109.28,144.28 L111.36,149.55 L113.44,154.42 L115.52,158.72 L117.6,162.3 L119.68,165.01 L121.76,166.77 L123.84,167.49 L125.92,167.14 L128.0,165.74 L130.08,163.31 L132.16,159.95 L134.24,155.75 L136.32,150.88 L138.4,145.47 L140.48,139.73 L142.56,133.84 L144.64,128.0 L146.72,122.39 L148.8,117.19 L150.88,112.55 L152.96,108.61 L155.04,105.46 L157.12,103.18 L159.2,101.8 L161.28,101.32 L163.36,101.68 L165.44,102.83 L167.52,104.65 L169.6,107.03 L171.68,109.82 L173.76,112.87 L175.84,116.0 L177.92,119.07 L180.0,121.93 L182.08,124.44 L184.16,126.49 L186.24,128.0 L188.32,128.91 L190.4,129.2 L192.48,128.88 L194.56,128.0"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="25.09" />
+</vector>

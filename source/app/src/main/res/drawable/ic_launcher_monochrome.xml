@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    The themed form: one flat colour, so only the wave itself is left.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25.92,54.0 L26.8,53.87 L27.67,53.49 L28.55,52.88 L29.43,52.08 L30.31,51.12 L31.18,50.07 L32.06,48.98 L32.94,47.91 L33.82,46.93 L34.69,46.11 L35.57,45.5 L36.45,45.15 L37.33,45.11 L38.2,45.41 L39.08,46.05 L39.96,47.04 L40.84,48.37 L41.71,50.0 L42.59,51.9 L43.47,54.0 L44.35,56.25 L45.22,58.56 L46.1,60.87 L46.98,63.09 L47.86,65.15 L48.73,66.96 L49.61,68.47 L50.49,69.61 L51.37,70.35 L52.24,70.66 L53.12,70.51 L54.0,69.92 L54.88,68.9 L55.75,67.48 L56.63,65.71 L57.51,63.65 L58.39,61.37 L59.27,58.95 L60.14,56.47 L61.02,54.0 L61.9,51.63 L62.77,49.44 L63.65,47.48 L64.53,45.82 L65.41,44.49 L66.28,43.53 L67.16,42.95 L68.04,42.74 L68.92,42.9 L69.8,43.38 L70.67,44.15 L71.55,45.15 L72.43,46.33 L73.3,47.62 L74.18,48.94 L75.06,50.23 L75.94,51.44 L76.81,52.5 L77.69,53.36 L78.57,54.0 L79.45,54.38 L80.32,54.51 L81.2,54.37 L82.08,54.0"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="10.58" />
+</vector>

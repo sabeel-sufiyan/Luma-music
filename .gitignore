@@ -1,0 +1,21 @@
+
+# Android build files
+.gradle/
+**/build/
+local.properties
+
+# Signing credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+
+# Private credentials
+.env
+.env.*
+!.env.example
+
+# Generated release binaries
+*.apk
+*.aab

@@ -1,0 +1,1 @@
+Luma Music 1.0.0: first release. A fork of Square by Lelonio, rebranded with a new Liquid Glass identity, a new package identity and an About page with working GitHub and issue links.
