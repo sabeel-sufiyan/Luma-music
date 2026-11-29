@@ -87,7 +87,7 @@ data class ThemeColors(
     companion object {
         /** The colours a theme is stored as: sixteen ARGB values, primary first. */
         fun fromArgbList(values: List<Long>): ThemeColors {
-            val argbs = values.map { it.toInt() and 0xFFFFFFFF }.toTypedArray()
+            val argbs = values.map { it.toInt() }.toTypedArray()
             fun at(index: Int): Color = Color(
                 ((argbs[index] shr 16) and 0xFF).toFloat() / 255f,
                 ((argbs[index] shr 8) and 0xFF).toFloat() / 255f,

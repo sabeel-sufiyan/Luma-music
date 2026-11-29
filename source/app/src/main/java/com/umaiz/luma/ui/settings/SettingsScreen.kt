@@ -307,7 +307,7 @@ fun SettingsScreen(
     if (shown == SettingsPage.Theme) {
         // The Theme Studio owns its whole screen the way the Glass page does:
         // the preview has to stay put while the colours behind it move.
-        Column(Modifier.fillMaxSize) {
+        Column(Modifier.fillMaxSize()) {
             heading(shown)
             com.umaiz.luma.ui.theme.ThemeStudioPage(
                 contentPadding = PaddingValues(top = contentPadding.calculateTopPadding()),
@@ -1100,7 +1100,7 @@ private enum class SettingsPage(
     // stays on screen while it is.
     Equalizer(R.string.equalizer, R.string.page_equalizer_summary, PhosphorIcons.Regular.Equalizer),
     Glass(R.string.glass, R.string.page_glass_summary, PhosphorIcons.Regular.Drop),
-    Theme(R.string.theme, R.string.page_theme_summary, PhosphorIcons.Regular.Palette),
+    Theme(R.string.page_theme, R.string.page_theme_summary, PhosphorIcons.Regular.Palette),
     Downloads(R.string.page_downloads, R.string.page_downloads_summary, PhosphorIcons.Regular.DownloadSimple),
     App(R.string.page_app, R.string.page_app_summary, PhosphorIcons.Regular.SlidersHorizontal),
     About(R.string.about, R.string.page_about_summary, PhosphorIcons.Regular.Info),
