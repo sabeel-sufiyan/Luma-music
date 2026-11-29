@@ -37,7 +37,7 @@ class LibraryViewStore(context: Context) {
         }
 
     private companion object {
-        const val FILE_NAME = "square_library_view"
+        const val FILE_NAME = "luma_library_view"
         const val KEY_GRID = "grid"
         const val KEY_ORDER = "order"
         const val KEY_DESC = "descending"

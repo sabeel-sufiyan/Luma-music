@@ -46,7 +46,7 @@ class PinnedPlaylistStore(context: Context) {
             .orEmpty()
 
     private companion object {
-        const val FILE_NAME = "square_pinned_playlists"
+        const val FILE_NAME = "luma_pinned_playlists"
         const val KEY_PINNED = "pinned"
 
         /** A URI contains no whitespace, so this can never appear inside one. */

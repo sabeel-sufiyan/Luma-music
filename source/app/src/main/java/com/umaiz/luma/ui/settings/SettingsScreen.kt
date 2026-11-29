@@ -106,7 +106,6 @@ import com.adamglin.phosphoricons.regular.Pause
 import com.adamglin.phosphoricons.regular.Playlist
 import androidx.compose.foundation.layout.fillMaxHeight
 import com.adamglin.phosphoricons.regular.Trash
-import com.adamglin.phosphoricons.regular.HandHeart
 import com.adamglin.phosphoricons.regular.ChatsCircle
 import com.adamglin.phosphoricons.regular.Bug
 import com.umaiz.luma.R
@@ -1162,28 +1161,15 @@ private fun SettingsIndex(
             )
         }
 
-        // Six places, and a seventh tile that is not a place: it leaves the app
-        // for the Ko-fi page. Last, and in the same shape as the rest, because
-        // it is an offer rather than a setting — asking louder than that would
-        // be asking on a screen somebody opened to change something.
-        val uriHandler = LocalUriHandler.current
+        // Every place is a place: the app's own pages, in rows of two. No tile
+        // here leaves the app — Luma has no funding page of its own, and the
+        // offer to leave it is the old creator's, not this fork's.
         val pages = SettingsPage.entries.filter { it != SettingsPage.Account }
         val rows = pages.chunked(2)
         rows.forEachIndexed { index, pair ->
             val last = index == rows.lastIndex
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { page -> PageTile(page, Modifier.weight(1f)) { onOpen(page) } }
-                // The support tile fills the gap a row of one would leave, and
-                // makes its own row when the pages divide evenly.
-                if (last && pair.size == 1) {
-                    SupportTile(Modifier.weight(1f)) { uriHandler.openUri(KOFI_URL) }
-                }
-            }
-            if (last && pair.size == 2) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    SupportTile(Modifier.weight(1f)) { uriHandler.openUri(KOFI_URL) }
-                    Spacer(Modifier.weight(1f))
-                }
             }
         }
 
@@ -1297,20 +1283,6 @@ private fun PageTile(page: SettingsPage, modifier: Modifier = Modifier, onClick:
         icon = page.icon,
         title = stringResource(page.title),
         summary = stringResource(page.summary),
-        modifier = modifier,
-        onClick = onClick,
-    )
-}
-
-/** Not a page: the one tile that leaves the app. */
-@Composable
-private fun SupportTile(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Tile(
-        icon = PhosphorIcons.Regular.HandHeart,
-        // Luma is a fork and has no tip jar of its own; this one supports the
-        // author of the project it is built on, and says so.
-        title = stringResource(R.string.support_upstream),
-        summary = KOFI_URL.removePrefix("https://"),
         modifier = modifier,
         onClick = onClick,
     )
@@ -2723,11 +2695,11 @@ private val LICENCES = listOf(
     "libgcc_s, libatomic (for Soloist)" to "GPL-3.0 with GCC Runtime Library Exception",
 )
 
-private const val GITHUB_USER = "sufiyan-sabeel"
-private const val GITHUB_URL = "https://github.com/sufiyan-sabeel"
+private const val GITHUB_USER = "sabeel-sufiyan"
+private const val GITHUB_URL = "https://github.com/sabeel-sufiyan"
 
 /** Luma's own repository: the first of the two buttons on the About page. */
-private const val REPO_URL = "https://github.com/sufiyan-sabeel/luma"
+private const val REPO_URL = "https://github.com/sabeel-sufiyan/Luma-music"
 private const val DISCUSSIONS_URL = "$REPO_URL/discussions"
 
 /** The second: the issue tracker, which is also where a saved report goes. */
@@ -2740,12 +2712,3 @@ private const val NEW_ISSUE_URL = "$REPO_URL/issues"
  * the source it came from, and whoever reads this page should be able to.
  */
 private const val UPSTREAM_URL = "https://github.com/Lelonio/Square"
-
-/**
- * The upstream author's own tip jar.
- *
- * Luma has no funding page of its own, so the tile that offers to support
- * development points at the person who wrote the app Luma is built on rather
- * than at an address invented for this fork.
- */
-private const val KOFI_URL = "https://ko-fi.com/lelonio"

@@ -59,7 +59,7 @@ class RecentStore(context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_recent"
+        const val FILE_NAME = "luma_recent"
         const val KEY_TRACKS = "tracks"
         const val LIMIT = 20
     }

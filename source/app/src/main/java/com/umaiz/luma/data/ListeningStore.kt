@@ -31,7 +31,7 @@ import kotlinx.serialization.json.encodeToStream
 class ListeningStore(context: Context) {
     enum class Source { SPOTIFY, YOUTUBE_MUSIC }
 
-    private val prefs = context.getSharedPreferences("square_listening", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luma_listening", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
     private val serializer = ListSerializer(ListeningEvent.serializer())
     private val lock = Mutex()

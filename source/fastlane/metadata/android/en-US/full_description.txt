@@ -12,5 +12,5 @@ Spotify playback requires a Spotify Premium account. Setup instructions are incl
 
 Luma uses proprietary Spotify and YouTube Music services. Optional Spotify Web Playback loads Spotify's official JavaScript SDK remotely in a WebView; it is not bundled in the APK. Luma is not affiliated with Spotify or Google.
 
-Source, setup and feedback: https://github.com/sufiyan-sabeel/luma
-Issues and questions: https://github.com/sufiyan-sabeel/luma/issues
+Source, setup and feedback: https://github.com/sabeel-sufiyan/Luma-music
+Issues and questions: https://github.com/sabeel-sufiyan/Luma-music/issues

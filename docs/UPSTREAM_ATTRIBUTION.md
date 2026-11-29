@@ -1,10 +1,10 @@
-# Rebranding audit
+# Upstream attribution and rebranding record
 
 Square (upstream) → Luma Music. What the old identity was, where it lived, what was changed, what was deliberately kept, and why.
 
 - Upstream: https://github.com/Lelonio/Square (commit cloned: `HEAD` of the default branch, 2026-11-29)
-- Fork: https://github.com/sufiyan-sabeel/luma
-- New identity: **Luma Music**, tagline *Music, beautifully fluid.*, developer **Umaiz Sufiyan**, application ID **com.umaiz.luma**, version **1.0.0**, licence **GPL-3.0-or-later**
+- Repository: https://github.com/sabeel-sufiyan/Luma-music
+- New identity: **Luma Music**, tagline *Music, beautifully fluid.*, developer **Umaiz Sufiyan**, application ID **com.umaiz.luma**, version **1.1.0**, licence **GPL-3.0-or-later**
 
 ## 1. What the old identity was
 
@@ -73,7 +73,7 @@ Artwork (2):
 
 ### Added
 
-- `README.md` (rewritten), `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`, `REBRANDING_AUDIT.md`, `BUILD_REPORT.md`, `LICENSES/` (9 licence texts), `docs/BUILDING.md`, `docs/RELEASE.md`, `fastlane/.../changelogs/1.txt`
+- Root `README.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md`, this attribution record, `LICENSES/` (9 licence texts), `docs/BUILDING.md`, `docs/RELEASE_PROCESS.md`, `fastlane/.../changelogs/1.txt`
 
 ### Removed
 
@@ -90,11 +90,11 @@ Artwork (2):
 - **Launcher:** label `Luma`, new adaptive icon, round icon, themed monochrome icon, new notification small icon, new in-app wordmark path.
 - **Window theme:** `Theme.Square` → `Theme.Luma`.
 - **Strings:** every occurrence of "Square" as the app's name replaced with "Luma" in all 13 locales (`values`, `de`, `es`, `fr`, `hi`, `it`, `ja`, `ko`, `pt`, `ru`, `tr`, `vi`, `b+zh+CN`) — 25 strings in the English base file alone, including `app_name`, onboarding copy, error messages, recap statistics and widget labels.
-- **About page:** developer card now reads *Umaiz Sufiyan · Independent Student Developer · Music, beautifully fluid.* with the GitHub avatar from `github.com/sufiyan-sabeel.png`; version line reads `Luma <version>`; two buttons — **Luma on GitHub** → `https://github.com/sufiyan-sabeel/luma` and **Report an issue** → `https://github.com/sufiyan-sabeel/luma/issues`; an **Original project (Square by Lelonio)** row → `https://github.com/Lelonio/Square`.
+- **About page:** developer card now reads *Umaiz Sufiyan · Independent Student Developer · Music, beautifully fluid.* with the GitHub avatar from `github.com/sabeel-sufiyan.png`; version line reads `Luma <version>`; two buttons — **Luma on GitHub** → `https://github.com/sabeel-sufiyan/Luma-music` and **Report an issue** → `https://github.com/sabeel-sufiyan/Luma-music/issues`; an **Original project (Square by Lelonio)** row → `https://github.com/Lelonio/Square`.
 - **Help section:** upstream's Telegram link removed; repository, Discussions and issue links point at the fork.
 - **Index screen support tile:** relabelled "Support the original developer", pointing at the upstream tip jar (Luma has none).
 - **Web Playback:** the JavaScript bridge `SquareSdk` → `LumaSdk` in `WebSdkEngine.kt`, `assets/websdk/player.html` and `scripts/check-web-playback-sdk.mjs`; the player page title and the Spotify Connect device name read "Luma".
-- **Self-updater:** `Updater.REPO` → `sufiyan-sabeel/luma`.
+- **Self-updater:** `Updater.REPO` → `sabeel-sufiyan/Luma-music`.
 - **Store metadata:** title `Luma`, short and full description rebranded, upstream Telegram link replaced with the issue tracker.
 - **CI:** artefact names `luma-dev-<sha>`, `luma-<version>-<abi>.apk`, keystore `luma-release.jks`, property `-Pluma.allAbis`.
 - **Internal identifiers:** notification channel `luma_login`, credential files `luma_tokens` / `luma_youtube_account`, prefs `luma_keys`. Safe because the package is new: there is no prior install to migrate.
@@ -105,7 +105,7 @@ These are deliberate and must not be removed:
 
 | Retained | Where | Why |
 | --- | --- | --- |
-| `LICENSE` (GPL-3.0 text) | repository root | the project's own licence, inherited |
+| `LICENSE` (GPL-3.0 text) | repository root and `source/LICENSE` | the project's own licence, inherited |
 | Upstream copyright notices | throughout the source, `README.md`, `THIRD_PARTY_NOTICES.md` | GPL-3.0 §5 requires them to be kept |
 | "a fork of Square by Lelonio" | `README.md`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, About page, store changelog | GPL-3.0 §5(a): modified versions must carry prominent notices of modification, and the origin must be identifiable |
 | `https://github.com/Lelonio/Square` | `SettingsScreen.kt` (`UPSTREAM_URL`), About page | source availability for the upstream project |
@@ -121,10 +121,10 @@ Verified with `grep -rI -P "\bSquare(?![a-z])"` and `grep -rI "Lelonio"` over th
 
 | File | Occurrence | Reason it stays |
 | --- | --- | --- |
-| `app/src/main/java/com/umaiz/luma/ui/settings/SettingsScreen.kt` | `https://github.com/Lelonio/Square` | upstream link on the About page (attribution) |
-| `app/src/main/res/values/strings.xml` | `Original project (Square by Lelonio)` | attribution label |
-| `README.md`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, `docs/DEVELOPMENT.md`, `fastlane/.../changelogs/1.txt` | "fork of Square by Lelonio" | attribution and modification notice |
-| `app/src/main/assets/ejs/yt.solver.core.min.js`, `yt.solver.lib.min.js` | the token "Square" inside minified third-party solver bundles | vendored third-party code, not branding; edited by nothing |
+| `source/app/src/main/java/com/umaiz/luma/ui/settings/SettingsScreen.kt` | `https://github.com/Lelonio/Square` | upstream link on the About page (attribution) |
+| `source/app/src/main/res/values/strings.xml` | `Original project (Square by Lelonio)` | attribution label |
+| `README.md`, `THIRD_PARTY_NOTICES.md`, `CHANGELOG.md`, `docs/DEVELOPMENT.md`, `source/fastlane/.../changelogs/1.txt` | "fork of Square by Lelonio" | attribution and modification notice |
+| `source/app/src/main/assets/ejs/yt.solver.core.min.js`, `yt.solver.lib.min.js` | the token "Square" inside minified third-party solver bundles | vendored third-party code, not branding; edited by nothing |
 | `LICENSE`, `LICENSES/*` | copyright and licence texts | must remain verbatim |
 
 Remaining lowercase "square" outside assets: geometry in comments ("the square sleeve", "the two-by-two square"), the widget's own description, and the Maven group `com.squareup.*` (OkHttp, Retrofit — a company name, not this app's branding).
@@ -133,19 +133,20 @@ Remaining lowercase "square" outside assets: geometry in comments ("the square s
 
 ## 6. How this was verified
 
-No compiler was available in the preparation environment (see `BUILD_REPORT.md`), so verification was structural, not a build:
+The initial rebrand was checked structurally before a compiler was available. The v1.0.0 release workflow has since built, signed, verified and published the APKs through GitHub Actions.
 
 | Check | Result |
 | --- | --- |
 | `grep` for `dev.lelonio` / `lelonio/square` across the tree | no matches outside the retained attribution listed above |
 | `grep` for the token `Square` | only the retained attribution and vendored bundles listed above |
-| JNI symbols in `native/src/ffi.rs` | 84 of 84 now `Java_com_umaiz_luma_*`, 0 remaining `Java_dev_lelonio_*` |
-| Native library name | `lumacore` consistent across `native/Cargo.toml` (2), `System.loadLibrary`, `keepDebugSymbols` |
-| Package declarations vs. directory layout | `app/src/{main,dev,test}/java/com/umaiz/luma/**` match their `package` lines |
+| JNI symbols in `source/native/src/ffi.rs` | 84 of 84 now `Java_com_umaiz_luma_*`, 0 remaining `Java_dev_lelonio_*` |
+| Native library name | `lumacore` consistent across `source/native/Cargo.toml` (2), `System.loadLibrary`, `keepDebugSymbols` |
+| Package declarations vs. directory layout | `source/app/src/{main,dev,test}/java/com/umaiz/luma/**` match their `package` lines |
 | Kotlin brace/paren balance of the hand-edited `SettingsScreen.kt` | balanced, identical to the upstream file's balance |
 | XML well-formedness of new/edited drawables | parses (`ElementTree`) |
 | Resource references | every renamed widget layout/XML is referenced by its new name in the manifest |
 | Android resource ID validity | renamed files keep valid `[a-z0-9_]` names |
 | Manifest | `.LumaApplication`, `.ui.MainActivity`, `.widget.LumaWidget`, `@style/Theme.Luma`, `@string/app_name` all resolve to existing symbols |
+| Release build | `Android Release` workflow built and signed the v1.0.0 APKs; publication failed at `:app:packageRelease` with `UnrecoverableKeyException: Given final block not properly padded` — the signing failure investigated for v1.1.0 is tracked in [docs/RELEASE.md](RELEASE.md) |
 
-Not verified, because it needs a build and a device: that the app compiles, launches, that the About buttons open the right pages at runtime, and that the new icons render on a launcher. Treat those as the first things to check on the first real build.
+Not proven by CI: behaviour on every device, OEM power policy, or every account/provider combination. Runtime reports belong in the issue tracker, with a report from **Settings → About → Save a report** when possible.

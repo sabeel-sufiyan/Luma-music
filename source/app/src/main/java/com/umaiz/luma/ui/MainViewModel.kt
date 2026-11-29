@@ -2644,7 +2644,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         resetFollowedReleases()
         container.webApi.disconnect()
         container.spotifySdkAccount.disconnect()
-        getApplication<android.app.Application>().getSharedPreferences("square_keys", android.content.Context.MODE_PRIVATE)
+        getApplication<android.app.Application>().getSharedPreferences("luma_keys", android.content.Context.MODE_PRIVATE)
             .edit().remove("account_refused").apply()
         com.umaiz.luma.playback.websdk.WebSdkRecovery.refresh(getApplication())
         // The engine's own credential too, or the next launch would log itself
@@ -7445,7 +7445,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         const val ARTIST_WAIT_MS = 8_000L
 
         /** Where the playlists' mix choices are kept; see mixOn and toggleMix. */
-        const val MIX_PREFS = "square_mix"
+        const val MIX_PREFS = "luma_mix"
         /** Mixed in Spotify's app, and turned off here. */
         const val MIX_OFF = "off"
         /** Not mixed in Spotify's app, and turned on here. */

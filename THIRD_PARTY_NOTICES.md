@@ -2,9 +2,9 @@
 
 Luma Music is a fork of [Square](https://github.com/Lelonio/Square), © Lelonio and the Square contributors, licensed under the GNU General Public License, version 3 or later.
 
-The Luma name, the Luma icon and the files listed under "Changes made in this fork" in [REBRANDING_AUDIT.md](REBRANDING_AUDIT.md) are © 2026 Umaiz Sufiyan, also licensed under the GPL-3.0-or-later.
+The Luma name, the Luma icon and the Luma-specific changes are © 2026 Umaiz Sufiyan, also licensed under the GPL-3.0-or-later. The full record of the rebrand and the retained upstream attribution is in [docs/UPSTREAM_ATTRIBUTION.md](docs/UPSTREAM_ATTRIBUTION.md).
 
-Everything below is included in, vendored into, or required by the application. Nothing in this file replaces the terms of a component's own licence. Full texts are in [`LICENSES/`](LICENSES/); the same list is shown in the app under Settings → About → Licences.
+Everything below is included in, vendored into, or required by the application. Nothing in this file replaces the terms of a component's own licence. Full texts are in [`LICENSES/`](LICENSES/); the same list is shown in the app under **Settings → About → Licences**.
 
 ## Licence texts included
 
@@ -19,6 +19,8 @@ Everything below is included in, vendored into, or required by the application. 
 | `LICENSES/ISC.txt` | ISC License |
 | `LICENSES/OFL-1.1.txt` | SIL Open Font License 1.1 |
 | `LICENSES/Unlicense.txt` | The Unlicense |
+
+The root [`LICENSE`](LICENSE) file is the GPL-3.0 text. The project is distributed under the GPL-3.0-or-later.
 
 ## Android and Kotlin libraries — Apache-2.0
 
@@ -45,25 +47,25 @@ All of the following are Apache License 2.0:
 
 | Component | Licence | Where |
 | --- | --- | --- |
-| **librespot** (Spotify protocol, vendored Rust) | MIT | `native/vendor/librespot-*` |
-| **Bungee** (time-stretching and pitch-shifting) | MPL-2.0 | `native/`, built by CMake |
+| **librespot** (Spotify protocol, vendored Rust) | MIT | `source/native/vendor/librespot-*` |
+| **Bungee** (time-stretching and pitch-shifting) | MPL-2.0 | `source/native/`, built by CMake |
 | **AndroidLiquidGlass** (`io.github.kyant0:backdrop`, `io.github.kyant0:shapes`) | Apache-2.0 | the `ui/glass` package |
 | **Phosphor Icons** (`com.adamglin:phosphor-icon`) | MIT | iconography throughout |
 | **NewPipeExtractor** (`com.github.TeamNewPipe:NewPipeExtractor`) | GPL-3.0 | YouTube Music backend |
-| **MetrolistExtractor** (`com.github.MetrolistGroup:MetrolistExtractor`) | GPL-3.0 | `innertube` module |
+| **MetrolistExtractor** (`com.github.MetrolistGroup:MetrolistExtractor`) | GPL-3.0 | `source/innertube` module |
 | **Spicy Lyrics** | **AGPL-3.0** | the lyrics animation, ported to Compose by [@donutnotnut](https://github.com/donutnotnut) |
-| **Instrument Serif** | OFL-1.1 | `app/src/main/assets/licenses/InstrumentSerif-OFL.txt` |
-| **yt-dlp ejs** solver scripts | Unlicense | `app/src/main/assets/ejs` |
+| **Instrument Serif** | OFL-1.1 | `source/app/src/main/assets/licenses/InstrumentSerif-OFL.txt` |
+| **yt-dlp ejs** solver scripts | Unlicense | `source/app/src/main/assets/ejs` |
 | **meriyah** | ISC | bundled inside the ejs solver |
 | **astring** | MIT | bundled inside the ejs solver |
 | **org.brotli:dec** | MIT | Brotli decoding |
 | **org.jellyfin.media3:media3-ffmpeg-decoder** | see the artefact | software decoding for the YouTube player; it wraps FFmpeg, which is LGPL-2.1-or-later (GPL-2.0-or-later in GPL builds) |
 
-The Soloist runtime under `app/src/soloist/jniLibs` ships libraries from a Debian userland:
+The Soloist runtime under `source/app/src/soloist/jniLibs` ships libraries from a Debian userland:
 
 | Component | Licence |
 | --- | --- |
-| GNU C Library, modified for Soloist (as `soloist/README.md` in the source repository describes) | LGPL-2.1-or-later |
+| GNU C Library, modified for Soloist (as `source/soloist/README.md` describes) | LGPL-2.1-or-later |
 | `libgcc_s`, `libatomic` | GPL-3.0 with the GCC Runtime Library Exception |
 
 ## Spotify and Google

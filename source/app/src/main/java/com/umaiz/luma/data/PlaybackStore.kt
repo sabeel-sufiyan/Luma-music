@@ -76,7 +76,7 @@ class PlaybackStore(context: Context) {
     fun clear() = prefs.edit().remove(KEY_STATE).apply()
 
     private companion object {
-        const val FILE_NAME = "square_playback"
+        const val FILE_NAME = "luma_playback"
         const val KEY_STATE = "state"
         const val MAX_TRACKS = 200
     }

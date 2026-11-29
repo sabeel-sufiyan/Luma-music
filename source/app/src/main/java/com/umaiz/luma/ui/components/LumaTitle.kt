@@ -21,9 +21,9 @@ import androidx.compose.ui.unit.Dp
 import com.umaiz.luma.ui.theme.Ink
 
 /**
- * A title in the wordmark's letters: polylines on the same 6×10 grid, the
+ * A title in the wordmark's letters: polylines on the same grid, the
  * same stroke, square caps and joins, the same advance, as LumaWordmark
- * draws S, Q, U, A, R and E. Capitals only, as the wordmark is.
+ * draws L, U, M and A. Capitals only, as the wordmark is.
  *
  * [height] is the capitals' height, the wordmark's own measure. A title with
  * a character the grid has no letter for (a script other than Latin) is set
@@ -93,13 +93,11 @@ private fun l(vararg points: Pair<Float, Float>): List<Pair<Float, Float>> = poi
 private val ACCENT = l(2f to -2.5f, 4f to -2.5f)
 
 private val BASE: Map<Char, Glyph> = mapOf(
-    // The wordmark's six, as LumaWordmark draws them.
-    'S' to g(l(6f to 0f, 0f to 0f, 0f to 5f, 6f to 5f, 6f to 10f, 0f to 10f)),
-    'Q' to g(l(0f to 0f, 6f to 0f, 6f to 10f, 0f to 10f, 0f to 0f), l(4f to 8f, 4f to 12f)),
+    // The wordmark's own letters, as LumaWordmark draws them: L, U, M and A.
+    'L' to g(l(0f to 0f, 0f to 10f, 6f to 10f)),
     'U' to g(l(0f to 0f, 0f to 10f, 6f to 10f, 6f to 0f)),
+    'M' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f)),
     'A' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f), l(0f to 6f, 6f to 6f)),
-    'R' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 5f, 0f to 5f), l(3f to 5f, 3f to 10f)),
-    'E' to g(l(6f to 0f, 0f to 0f, 0f to 10f, 6f to 10f), l(0f to 5f, 4f to 5f)),
     // The rest of the alphabet in the same terms: right angles, one stroke.
     'B' to g(l(0f to 10f, 0f to 0f, 5f to 0f, 5f to 5f, 0f to 5f), l(0f to 5f, 6f to 5f, 6f to 10f, 0f to 10f)),
     'C' to g(l(6f to 0f, 0f to 0f, 0f to 10f, 6f to 10f)),
@@ -110,8 +108,6 @@ private val BASE: Map<Char, Glyph> = mapOf(
     'I' to g(l(0f to 0f, 6f to 0f), l(3f to 0f, 3f to 10f), l(0f to 10f, 6f to 10f)),
     'J' to g(l(6f to 0f, 6f to 10f, 0f to 10f, 0f to 7f)),
     'K' to g(l(0f to 0f, 0f to 10f), l(6f to 0f, 6f to 3f, 3f to 3f, 3f to 7f, 6f to 7f, 6f to 10f), l(0f to 5f, 3f to 5f)),
-    'L' to g(l(0f to 0f, 0f to 10f, 6f to 10f)),
-    'M' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f), l(3f to 0f, 3f to 6f)),
     'N' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f)),
     'O' to g(l(0f to 0f, 6f to 0f, 6f to 10f, 0f to 10f, 0f to 0f)),
     'P' to g(l(0f to 10f, 0f to 0f, 6f to 0f, 6f to 5f, 0f to 5f)),

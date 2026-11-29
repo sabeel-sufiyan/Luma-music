@@ -94,7 +94,7 @@ class DownloadSettingsStore(context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_downloads"
+        const val FILE_NAME = "luma_downloads"
         const val KEY_QUALITY = "quality"
         const val KEY_WIFI_ONLY = "wifi_only"
         const val KEY_LIKED = "liked_songs"

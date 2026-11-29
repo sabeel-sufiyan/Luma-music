@@ -7,10 +7,10 @@ import com.umaiz.luma.auth.TokenStore
 /** App-owned OAuth credentials, separate from both the native engine and search. */
 internal class WebSdkAccount(context: Context) {
     private val app = context.applicationContext
-    private val prefs = context.getSharedPreferences("square_sdk_account", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("luma_sdk_account", Context.MODE_PRIVATE)
     var clientId: String = prefs.getString("client_id", "").orEmpty()
         private set
-    val tokens = TokenStore(context, "square_sdk_tokens") {
+    val tokens = TokenStore(context, "luma_sdk_tokens") {
         clientId.takeIf { it.isNotBlank() } ?: error("SDK client id missing")
     }
 

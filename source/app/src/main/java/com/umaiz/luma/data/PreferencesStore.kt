@@ -4,6 +4,25 @@ import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+
+/**
+ * One saved custom theme: a name and the sixteen colours it drives.
+ *
+ * Persisted as JSON in the preferences file, because a theme is a set of
+ * colours rather than a primitive, and because the list — not a single value —
+ * is what makes save, rename, duplicate, edit and delete mean something.
+ */
+@Serializable
+data class SavedTheme(
+    val id: String,
+    val name: String,
+    val colors: List<Long>,
+    val createdAt: Long = 0L,
+    val updatedAt: Long = 0L,
+)
 
 /**
  * Small UI choices that should survive the screen being left.
@@ -221,6 +240,76 @@ class PreferencesStore(context: Context) {
     fun setSerifArtistNames(value: Boolean) {
         _serifArtistNames.value = value
         prefs.edit().putBoolean(KEY_SERIF_ARTIST_NAMES, value).apply()
+    }
+
+    // ------------------------------------------------------------------
+    // Theme studio: the saved custom themes and the one being edited.
+
+    private val _customThemes = MutableStateFlow<List<SavedTheme>>(emptyList())
+    val customThemes: StateFlow<List<SavedTheme>> = _customThemes.asStateFlow()
+
+    private val _activeCustomThemeId = MutableStateFlow<String?>(null)
+    val activeCustomThemeId: StateFlow<String?> = _activeCustomThemeId.asStateFlow()
+
+    private val customThemesJson: String
+        get() = prefs.getString(KEY_CUSTOM_THEMES, null).orEmpty()
+
+    private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+
+    private fun readCustomThemes(): List<SavedTheme> {
+        if (customThemesJson.isBlank()) return emptyList()
+        return runCatching {
+            Json.decodeFromString<List<SavedTheme>>(customThemesJson)
+        }.getOrNull().orEmpty()
+    }
+
+    init {
+        _customThemes.value = readCustomThemes()
+    }
+
+    fun saveCustomTheme(name: String, colors: List<Long>, id: String? = null): SavedTheme {
+        val now = System.currentTimeMillis()
+        val saved = SavedTheme(
+            id = id ?: java.util.UUID.randomUUID().toString(),
+            name = name.trim(),
+            colors = colors.map { it.coerceIn(0L, 0xFFFFFFFFL) },
+            createdAt = now,
+            updatedAt = now,
+        )
+        val rest = _customThemes.value.filterNot { it.id == saved.id }
+        _customThemes.value = (listOf(saved) + rest).distinctBy { it.id }
+        prefs.edit().putString(KEY_CUSTOM_THEMES, Json.encodeToString(ListSerializer(SavedTheme.serializer()), _customThemes.value)).apply()
+        return saved
+    }
+
+    fun renameCustomTheme(id: String, name: String) {
+        _customThemes.value = _customThemes.value.map { if (it.id == id) it.copy(name = name.trim(), updatedAt = System.currentTimeMillis()) else it }
+        prefs.edit().putString(KEY_CUSTOM_THEMES, Json.encodeToString(ListSerializer(SavedTheme.serializer()), _customThemes.value)).apply()
+    }
+
+    fun duplicateCustomTheme(id: String): SavedTheme? {
+        val source = _customThemes.value.firstOrNull { it.id == id } ?: return null
+        val now = System.currentTimeMillis()
+        val copy = source.copy(
+            id = java.util.UUID.randomUUID().toString(),
+            name = "${source.name} copy",
+            createdAt = now,
+            updatedAt = now,
+        )
+        _customThemes.value = _customThemes.value + copy
+        prefs.edit().putString(KEY_CUSTOM_THEMES, Json.encodeToString(ListSerializer(SavedTheme.serializer()), _customThemes.value)).apply()
+        return copy
+    }
+
+    fun deleteCustomTheme(id: String) {
+        _customThemes.value = _customThemes.value.filterNot { it.id == id }
+        if (_activeCustomThemeId.value == id) _activeCustomThemeId.value = null
+        prefs.edit().remove(KEY_CUSTOM_THEMES).apply()
+    }
+
+    fun setActiveCustomTheme(id: String?) {
+        _activeCustomThemeId.value = id
+        prefs.edit().putString(KEY_ACTIVE_CUSTOM_THEME, id).apply()
     }
 
     private val _lyricsFolder = MutableStateFlow(prefs.getString(KEY_LYRICS_FOLDER, null).orEmpty())
@@ -496,7 +585,7 @@ class PreferencesStore(context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_preferences"
+        const val FILE_NAME = "luma_preferences"
         const val KEY_TRACK_SORT = "track_sort"
         const val KEY_TRACK_DESC = "track_sort_descending"
         const val KEY_DEVICE_ID = "device_id"
@@ -528,6 +617,8 @@ class PreferencesStore(context: Context) {
         const val KEY_LAST_UPDATE_CHECK = "last_update_check"
         const val KEY_SKIPPED_UPDATE = "skipped_update"
         const val KEY_USER_COUNTRY = "user_country"
+        const val KEY_CUSTOM_THEMES = "custom_themes"
+        const val KEY_ACTIVE_CUSTOM_THEME = "active_custom_theme"
     }
 }
 

@@ -168,7 +168,7 @@ object Mixes {
      * instead, which Soloist does not know to mix.
      */
     fun offHere(context: android.content.Context, uri: String): Boolean =
-        uri in context.applicationContext.getSharedPreferences("square_mix", android.content.Context.MODE_PRIVATE)
+        uri in context.applicationContext.getSharedPreferences("luma_mix", android.content.Context.MODE_PRIVATE)
             .getStringSet("off", emptySet()).orEmpty()
 
     /** Called by the player with the context it is playing; null when none. */
@@ -210,7 +210,7 @@ object Mixes {
     fun restore(context: android.content.Context, uri: String, durations: Map<String, Long>): PlaylistMix? {
         if (!uri.startsWith("spotify:playlist:") || playingMixes.containsKey(uri)) return null
         val mix = parseMix(runCatching { NativeBridge.playlistMix(uri) }.getOrNull()) ?: return null
-        val prefs = context.applicationContext.getSharedPreferences("square_mix", android.content.Context.MODE_PRIVATE)
+        val prefs = context.applicationContext.getSharedPreferences("luma_mix", android.content.Context.MODE_PRIVATE)
         val on = if (mix.mixed) {
             uri !in prefs.getStringSet("off", emptySet()).orEmpty()
         } else {

@@ -247,7 +247,7 @@ class WebSdkEngine(private val context: android.content.Context) {
         scope.cancel()
     }
     companion object {
-        private const val ORIGIN = "https://square-sdk.invalid/"
+        private const val ORIGIN = "https://luma-sdk.invalid/"
         private const val TAG = "LumaWebSdk"
         internal fun trackUri(input: String): String? {
             val value = input.trim()

@@ -44,7 +44,7 @@ class PlaylistOrderStore(context: Context) {
             .orEmpty()
 
     private companion object {
-        const val FILE_NAME = "square_playlist_order"
+        const val FILE_NAME = "luma_playlist_order"
         const val KEY_ORDER = "order"
 
         /** A URI contains no whitespace, so this can never appear inside one. */

@@ -27,14 +27,15 @@ import com.umaiz.luma.ui.theme.Ink
 /**
  * The name, drawn rather than typeset.
  *
- * The icon is a square wave: one stroke width, right angles only, no curve
+ * The icon is a stepped wave: one stroke width, right angles only, no curve
  * anywhere. No font shipped with Android says that — a bold sans still has
- * round bowls on S and Q and a diagonal on R — and pulling in a display face
- * for six letters costs more than the six letters do.
+ * round bowls where two strokes meet and a diagonal on the joins — and pulling
+ * in a display face for the letters costs more than the letters do.
  *
- * So the letterforms are the same primitive as the icon: polylines on a 6×10
- * grid, orthogonal segments, square caps and joins. The Q's tail drops below
- * the baseline, which is the one thing that keeps it from reading as an O.
+ * So the letterforms are the same primitive as the icon: polylines on a 10-unit
+ * grid, orthogonal segments, square caps and joins. The foot of the L drops
+ * below the baseline, which is the one thing that keeps it from reading as a
+ * stem.
  *
  * Sized by its height: the width follows from the grid, so callers give this a
  * height and let it measure itself.
@@ -48,8 +49,8 @@ fun LumaWordmark(
     Canvas(
         modifier
             .height(height)
-            // 6 glyphs on a 9.5-unit advance, over a 12-unit box.
-            .width(height * (6f * 9.5f / 12f)),
+            // One glyph every 9.5 units, over a 12-unit box.
+            .width(height * (GLYPHS.size * 9.5f / 12f)),
     ) {
         val unit = size.height / 12f
         // The stroke stays near one unit and the advance well over the glyph
@@ -181,30 +182,17 @@ fun AppGlyph(size: Dp, modifier: Modifier = Modifier, tint: Color = Ink) {
     )
 }
 
-/** S Q U A R E, as polylines on the grid described in [LumaWordmark]. */
+/** L U M A, as polylines on the grid described in [LumaWordmark]. */
 private val GLYPHS: List<List<List<Pair<Float, Float>>>> = listOf(
-    // S
-    listOf(listOf(6f to 0f, 0f to 0f, 0f to 5f, 6f to 5f, 6f to 10f, 0f to 10f)),
-    // Q: a closed box with the tail dropped out of the bottom right.
-    listOf(
-        listOf(0f to 0f, 6f to 0f, 6f to 10f, 0f to 10f, 0f to 0f),
-        listOf(4f to 8f, 4f to 12f),
-    ),
-    // U
+    // L: the stem, and the foot that keeps it from reading as a stem.
+    listOf(listOf(0f to 0f, 0f to 10f, 6f to 10f)),
+    // U: two strokes and the base between them.
     listOf(listOf(0f to 0f, 0f to 10f, 6f to 10f, 6f to 0f)),
-    // A: the apex is a corner, not a point.
+    // M: two stems and the ridge that joins them at the top.
+    listOf(listOf(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f)),
+    // A: the apex is a corner, not a point, and the crossbar cuts it in two.
     listOf(
         listOf(0f to 10f, 0f to 0f, 6f to 0f, 6f to 10f),
         listOf(0f to 6f, 6f to 6f),
-    ),
-    // R: the leg comes straight down instead of splaying.
-    listOf(
-        listOf(0f to 10f, 0f to 0f, 6f to 0f, 6f to 5f, 0f to 5f),
-        listOf(3f to 5f, 3f to 10f),
-    ),
-    // E
-    listOf(
-        listOf(6f to 0f, 0f to 0f, 0f to 10f, 6f to 10f),
-        listOf(0f to 5f, 4f to 5f),
     ),
 )

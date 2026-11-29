@@ -1,6 +1,6 @@
-# Official Spotify Web Playback SDK recovery
+# Spotify Web Playback SDK recovery
 
-Branch: `web-playback`.
+Status: implemented; the validation notes below record the on-device checks performed on 2026-10-04. See [PLAYBACK.md](PLAYBACK.md) for the normal playback paths.
 
 Luma offers additional setup when the native Spotify engine explicitly reports an account-level audio-key refusal. Generic network failures and individual unavailable tracks do not activate this path. Accounts that work with native playback keep using it.
 

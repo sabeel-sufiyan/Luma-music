@@ -46,7 +46,7 @@ class CrossfadeStore(context: Context) {
     fun durationMs(): Int = _seconds.value * 1000
 
     private companion object {
-        const val FILE_NAME = "square_crossfade"
+        const val FILE_NAME = "luma_crossfade"
         const val KEY_SECONDS = "seconds"
     }
 }

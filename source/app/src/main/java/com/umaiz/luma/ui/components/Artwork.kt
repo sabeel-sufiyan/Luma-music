@@ -359,7 +359,7 @@ const val SPOTIFY_ID_LEN = 40
 const val SPOTIFY_SIZE_PREFIX_LEN = 16
 
 /** The shelf of songs downloaded on their own; see DownloadStore.SINGLES. */
-const val DOWNLOADS_COVER = "square:downloads-cover"
+const val DOWNLOADS_COVER = "luma:downloads-cover"
 
 @Composable
 private fun DownloadsCover() {

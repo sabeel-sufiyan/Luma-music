@@ -262,7 +262,7 @@ class GlassStore(private val context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_glass"
+        const val FILE_NAME = "luma_glass"
         const val KEY_PROFILE = "profile"
         const val KEY_VIBRANCY = "vibrancy"
         const val KEY_BLUR = "blur"

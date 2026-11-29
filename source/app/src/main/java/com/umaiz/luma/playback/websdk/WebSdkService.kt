@@ -116,10 +116,10 @@ class WebSdkService : Service() {
         super.onDestroy()
     }
     companion object {
-        private const val CHANNEL = "square_web_sdk"
+        private const val CHANNEL = "luma_web_sdk"
         private const val NOTIFICATION = 740
-        private const val STOP = "square.sdk.STOP"
-        private const val TOGGLE = "square.sdk.TOGGLE"
+        private const val STOP = "luma.sdk.STOP"
+        private const val TOGGLE = "luma.sdk.TOGGLE"
         private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     }
 }

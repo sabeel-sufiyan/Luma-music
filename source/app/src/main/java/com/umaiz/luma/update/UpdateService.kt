@@ -99,7 +99,7 @@ class UpdateService : Service() {
         getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
     companion object {
-        private const val CHANNEL_ID = "square_update"
+        private const val CHANNEL_ID = "luma_update"
         private const val NOTIFICATION_ID = 4_201
 
         private const val EXTRA_URL = "url"

@@ -50,7 +50,7 @@ object LocalLibrary {
      * the tile is drawn by the app at whatever size it is asked for. See
      * Artwork, which recognises this and hands over to its own drawing.
      */
-    const val COVER = "square:local-files-cover"
+    const val COVER = "luma:local-files-cover"
 
     /**
      * The permission needed to read any of this.

@@ -86,7 +86,7 @@ class LikedStore(context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_liked_tracks"
+        const val FILE_NAME = "luma_liked_tracks"
         const val KEY_LIKED = "liked_tracks"
     }
 }

@@ -325,7 +325,7 @@ class LibrespotPlayer(
         Thread({
             runCatching { command(target.deviceId) }
                 .onFailure { android.util.Log.w("LumaPlayer", "$what did not reach it", it) }
-        }, "square-remote").start()
+        }, "luma-remote").start()
         return true
     }
 
@@ -345,7 +345,7 @@ class LibrespotPlayer(
             }
         }, REMOTE_VOLUME_HOLD_MS)
         val raw = target * 65535 / REMOTE_VOLUME_STEPS
-        Thread({ com.umaiz.luma.data.RemoteConnect.setVolume(playback.deviceId, raw) }, "square-remote-volume").start()
+        Thread({ com.umaiz.luma.data.RemoteConnect.setVolume(playback.deviceId, raw) }, "luma-remote-volume").start()
         invalidateState()
     }
 
@@ -645,7 +645,7 @@ class LibrespotPlayer(
                         android.util.Log.e("LumaPlayer", "could not resume Connect playback here", it)
                         handler.post { focus.abandonFocus() }
                     }
-                }, "square-resume-here").start()
+                }, "luma-resume-here").start()
             }
         }
     }
@@ -754,7 +754,7 @@ class LibrespotPlayer(
                 engineQueueStale = true
                 if (!released) then()
             }
-        }, "square-reconnect").start()
+        }, "luma-reconnect").start()
     }
 
     /** Call after any queue mutation, before [invalidateState]. */
@@ -1693,7 +1693,7 @@ class LibrespotPlayer(
      * a few minutes all over again. Forgotten when a song plays.
      */
     private val keyNotes by lazy {
-        appContext.getSharedPreferences("square_keys", android.content.Context.MODE_PRIVATE)
+        appContext.getSharedPreferences("luma_keys", android.content.Context.MODE_PRIVATE)
     }
 
     /**

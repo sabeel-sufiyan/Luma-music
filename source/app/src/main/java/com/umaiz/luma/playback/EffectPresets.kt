@@ -136,7 +136,7 @@ class EffectPresetStore(context: Context) {
     }
 
     private companion object {
-        const val FILE_NAME = "square_effect_presets"
+        const val FILE_NAME = "luma_effect_presets"
         const val KEY_PRESETS = "presets"
         val serializer = ListSerializer(EffectPreset.serializer())
     }

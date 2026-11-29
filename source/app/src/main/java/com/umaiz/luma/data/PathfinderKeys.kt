@@ -160,7 +160,7 @@ class PathfinderKeys(context: Context) {
 
     private companion object {
         const val TAG = "PathfinderKeys"
-        const val FILE_NAME = "square_pathfinder"
+        const val FILE_NAME = "luma_pathfinder"
         const val KEY_HOME = "home"
         const val KEY_LIKED = "liked_songs"
         const val KEY_PLAYLIST = "playlist"

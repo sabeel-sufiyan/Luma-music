@@ -114,7 +114,7 @@ class QualityStore(context: Context) {
         const val LOW_CEILING_KBPS = 300
         const val MEDIUM_CEILING_KBPS = 700
 
-        const val FILE_NAME = "square_quality"
+        const val FILE_NAME = "luma_quality"
         const val KEY_QUALITY = "quality"
     }
 }

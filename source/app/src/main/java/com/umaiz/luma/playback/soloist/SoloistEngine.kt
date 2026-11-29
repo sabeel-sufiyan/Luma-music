@@ -1067,7 +1067,7 @@ object SoloistEngine {
     var listSource: String? = null
 
     /** The list Luma plays when it is not a context of Spotify's. */
-    const val LIST_CONTEXT = "spotify:internal:square"
+    const val LIST_CONTEXT = "spotify:internal:luma"
 
     /**
      * Luma's list started on another Connect device, as on Soloist: the
@@ -1111,7 +1111,7 @@ object SoloistEngine {
         index: Int,
         positionMs: Long,
         paused: Boolean,
-        feature: String = "square",
+        feature: String = "luma",
     ): JSONObject =
         JSONObject().put(
             "command",
@@ -1146,7 +1146,7 @@ object SoloistEngine {
         index: Int,
         positionMs: Long,
         paused: Boolean,
-        feature: String = "square",
+        feature: String = "luma",
     ): Boolean {
         val device = deviceId ?: return false
         val generation = playGeneration.incrementAndGet()

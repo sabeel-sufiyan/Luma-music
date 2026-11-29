@@ -120,7 +120,7 @@ object Report {
         }
         val dir = File(context.cacheDir, REPORT_DIR).apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
-        File(dir, "square-report-${BuildConfig.VERSION_NAME}.txt").apply {
+        File(dir, "luma-report-${BuildConfig.VERSION_NAME}.txt").apply {
             writeText(redact(text, names))
         }
     }

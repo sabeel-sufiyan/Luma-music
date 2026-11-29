@@ -101,7 +101,7 @@ class SearchHistoryStore(context: Context) {
     private var _tracksMirror: MutableStateFlow<List<CatalogTrack>>? = null
 
     private companion object {
-        const val FILE_NAME = "square_search_history"
+        const val FILE_NAME = "luma_search_history"
         const val KEY_TRACKS = "tracks"
         const val KEY_ENTRIES = "entries"
 

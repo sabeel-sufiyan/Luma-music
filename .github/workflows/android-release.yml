@@ -115,13 +115,11 @@ jobs:
 
           Music, beautifully fluid.
 
-          First release of Luma Music.
-
           - Android 8.0 (API 26) or newer.
           - ARM64 APK and universal APK attached to this release.
           - SHA256SUMS.txt is attached; verify the download before installing.
 
-          See the release assets for the APK files.
+          See CHANGELOG.md in the repository for details, and the release assets for the APK files.
           EOF
 
       - name: Publish GitHub release

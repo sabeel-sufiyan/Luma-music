@@ -158,5 +158,5 @@ object LrcLib {
 
     private val LRC_LINE = Regex("\\[(\\d{1,2}):(\\d{2})[.:](\\d{2,3})\\](.*)")
 
-    private const val USER_AGENT = "Luma (https://github.com/sufiyan-sabeel/luma)"
+    private const val USER_AGENT = "Luma (https://github.com/sabeel-sufiyan/Luma-music)"
 }

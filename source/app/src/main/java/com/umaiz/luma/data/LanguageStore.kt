@@ -127,7 +127,7 @@ class LanguageStore(context: Context) {
         }
 
     private companion object {
-        const val FILE_NAME = "square_language"
+        const val FILE_NAME = "luma_language"
         const val KEY_LANGUAGE = "language"
     }
 }
