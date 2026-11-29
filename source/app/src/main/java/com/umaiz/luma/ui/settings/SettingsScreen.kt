@@ -914,7 +914,7 @@ fun SettingsScreen(
                 ActionRow(
                     stringResource(R.string.luma_on_github),
                     destructive = false,
-                    icon = PhosphorIcons.Regular.Code,
+                    icon = PhosphorIcons.Regular.ArrowUpRight,
                 ) { uriHandler.openUri(REPO_URL) }
                 RowDivider()
                 ActionRow(
@@ -970,7 +970,7 @@ fun SettingsScreen(
                 ActionRow(
                     stringResource(R.string.upstream_project),
                     destructive = false,
-                    icon = PhosphorIcons.Regular.LinkSimple,
+                    icon = PhosphorIcons.Regular.ArrowUpRight,
                 ) { uriHandler.openUri(UPSTREAM_URL) }
                 RowDivider()
                 ReportRows(name = ready?.displayName, onSave = askToSaveReport)
@@ -990,7 +990,7 @@ fun SettingsScreen(
                 ActionRow(
                     stringResource(R.string.luma_on_github),
                     destructive = false,
-                    icon = PhosphorIcons.Regular.Code,
+                    icon = PhosphorIcons.Regular.ArrowUpRight,
                 ) { uriHandler.openUri(REPO_URL) }
                 RowDivider()
                 ActionRow(

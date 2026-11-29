@@ -69,7 +69,7 @@ fun LumaWordmark(
         drawPath(
             path,
             color = color,
-            style = Stroke(width = stroke, cap = StrokeCap.Luma, join = StrokeJoin.Miter),
+            style = Stroke(width = stroke, cap = StrokeCap.Square, join = StrokeJoin.Miter),
         )
     }
 }
