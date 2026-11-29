@@ -2,10 +2,11 @@ package com.umaiz.luma.ui.theme
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -13,7 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,13 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.umaiz.luma.LumaApplication
 import com.umaiz.luma.R
 import com.umaiz.luma.data.SavedTheme
-import com.umaiz.luma.ui.glass.backdrop.Backdrop
 
 /**
  * The sixteen colours a Luma theme is built from.
@@ -39,9 +43,6 @@ import com.umaiz.luma.ui.glass.backdrop.Backdrop
  * draws from, including the parts that do not usually get a name — the colour
  * of a slider's fill, of the progress bar, of the controls the player uses, and
  * the two ends of the selected/unselected distinction.
- *
- * Persisted as an ARGB list rather than as this class so the storage layer can
- * put a whole theme in one preferences value without knowing about Compose.
  */
 data class ThemeColors(
     val primary: Color,
@@ -76,6 +77,11 @@ data class ThemeColors(
         playerControls.toArgb().toLong(),
         selected.toArgb().toLong(),
         unselected.toArgb().toLong(),
+    )
+
+    fun toColorList(): List<Color> = listOf(
+        primary, secondary, accent, background, surface, card, text, textSecondary,
+        navigationBar, icon, slider, progress, playerControls, selected, unselected,
     )
 
     companion object {
@@ -130,23 +136,23 @@ data class ThemePreset(
     val colors: ThemeColors,
 )
 
-/** The default theme, before any preset or custom theme has been applied. */
+/** The default Luma palette, before any preset or custom theme is applied. */
 val LumaDefaultColors: ThemeColors = ThemeColors(
-    primary = Color(0x7F, 0x5C, 0xE8, 1f),
-    secondary = Color(0x33, 0x35, 0x42, 1f),
-    accent = Color(0xFF, 0xA8, 0x96, 1f),
-    background = Color(0xFF, 0xF4, 0xF5, 0xF8, 1f),
-    surface = Color(0xFF, 0xFF, 0xFF, 1f),
-    card = Color(0xFF, 0xFF, 0xFF, 1f),
-    text = Color(0xFF, 0x14, 0x16, 0x1A, 1f),
-    textSecondary = Color(0xFF, 0x5A, 0x5F, 0x6B, 1f),
-    navigationBar = Color(0xFF, 0xFF, 0xFF, 1f),
-    icon = Color(0xFF, 0x14, 0x16, 0x1A, 1f),
-    slider = Color(0x7F, 0x5C, 0xE8, 1f),
-    progress = Color(0x7F, 0x5C, 0xE8, 1f),
-    playerControls = Color(0x7F, 0x5C, 0xE8, 1f),
-    selected = Color(0x7F, 0x5C, 0xE8, 1f),
-    unselected = Color(0x59, 0x9A, 0xA0, 0xAE, 1f),
+    primary = Color(0.486f, 0.361f, 0.910f, 1f),
+    secondary = Color(0.204f, 0.227f, 0.263f, 1f),
+    accent = Color(0.659f, 0.659f, 0.596f, 1f),
+    background = Color(0.957f, 0.961f, 0.973f, 1f),
+    surface = Color(1f, 1f, 1f, 1f),
+    card = Color(1f, 1f, 1f, 1f),
+    text = Color(0.078f, 0.086f, 0.102f, 1f),
+    textSecondary = Color(0.353f, 0.373f, 0.427f, 1f),
+    navigationBar = Color(1f, 1f, 1f, 1f),
+    icon = Color(0.078f, 0.086f, 0.102f, 1f),
+    slider = Color(0.486f, 0.361f, 0.910f, 1f),
+    progress = Color(0.486f, 0.361f, 0.910f, 1f),
+    playerControls = Color(0.486f, 0.361f, 0.910f, 1f),
+    selected = Color(0.486f, 0.361f, 0.910f, 1f),
+    unselected = Color(0.596f, 0.627f, 0.682f, 1f),
 )
 
 private fun hex(argb: Long): Color = Color(
@@ -245,14 +251,13 @@ val LumaThemes: List<ThemePreset> = listOf(
         text = hex(0xFF2B141C),
         textSecondary = hex(0xFF7E5663),
         navigationBar = hex(0xFFFFFFFF),
-        unselected = hex(0xF5C6D2,
-        ),
+        unselected = hex(0xFFF5C6D2),
     )),
     ThemePreset("graphite", R.string.theme_preset_graphite, LumaDefaultColors.copy(
         background = hex(0xFF17181C),
         surface = hex(0xFF1E2026),
         card = hex(0xFF23252D),
-        text = hex(0xF2F3F5),
+        text = hex(0xFFF2F3F5),
         textSecondary = hex(0xFF9FA4B2),
         navigationBar = hex(0xFF121318),
         secondary = hex(0xFF8A90A0),
@@ -276,35 +281,34 @@ val LumaThemes: List<ThemePreset> = listOf(
         card = hex(0xFF282932),
         text = hex(0xFFF7F8FA),
         textSecondary = hex(0xFF9FA4B2),
-        navigationBar = hex(0xCC282932),
-        secondary = hex(0x8A8FA0),
+        navigationBar = hex(0xFF282932),
+        secondary = hex(0xFF8A8FA0),
         unselected = hex(0xFF454A58),
     )),
 )
 
-/** The palette a theme is stored as, for callers that hold colours rather than presets. */
-fun ThemeColors.copy(
-    primary: Color = primary,
-    secondary: Color = secondary,
-    accent: Color = accent,
-    background: Color = background,
-    surface: Color = surface,
-    card: Color = card,
-    text: Color = text,
-    textSecondary: Color = textSecondary,
-    navigationBar: Color = navigationBar,
-    icon: Color = icon,
-    slider: Color = slider,
-    progress: Color = progress,
-    playerControls: Color = playerControls,
-    selected: Color = selected,
-    unselected: Color = unselected,
-): ThemeColors = ThemeColors(
-    primary, secondary, accent, background, surface, card, text, textSecondary,
-    navigationBar, icon, slider, progress, playerControls, selected, unselected,
+/** The names of the sixteen theme colours, in stored order. */
+private val COLOR_LABELS = listOf(
+    "Primary",
+    "Secondary",
+    "Accent",
+    "Background",
+    "Surface",
+    "Card",
+    "Text",
+    "Secondary text",
+    "Navigation bar",
+    "Icon",
+    "Slider",
+    "Progress",
+    "Player controls",
+    "Selected",
+    "Unselected",
 )
 
-/** The whole Material colour scheme a theme drives, light or dark. */
+/**
+ * The whole Material colour scheme a theme drives, light or dark.
+ */
 fun ThemeColors.toColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorScheme(
     primary = primary,
     onPrimary = background,
@@ -336,15 +340,10 @@ fun ThemeColors.toColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorS
 /**
  * The Theme Studio: the built-in presets, the saved custom themes, and the
  * colour editor for the theme being looked at.
- *
- * Everything here is live: the palette behind it is the draft the listener is
- * editing, so the swatches and the readouts answer as they are changed, and
- * applying hands that palette to the store, which hands it to the theme.
  */
 @Composable
 fun ThemeStudioPage(
     contentPadding: PaddingValues,
-    backdrop: Backdrop,
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -353,14 +352,17 @@ fun ThemeStudioPage(
     val customThemes by preferences.customThemes.collectAsStateWithLifecycle()
     val activeId by preferences.activeCustomThemeId.collectAsStateWithLifecycle()
 
-    var draft by remember { mutableStateOf<ThemeColors?>(null) }
-    val effective: ThemeColors = draft ?: customThemes.firstOrNull { it.id == activeId }?.let { ThemeColors.fromArgbList(it.colors) } ?: LumaDefaultColors
+    var draft by remember { mutableStateOf<List<Color>?>(null) }
+    val effective: List<Color> = draft
+        ?: customThemes.firstOrNull { it.id == activeId }?.let { ThemeColors.fromArgbList(it.colors) }?.toColorList()
+        ?: LumaDefaultColors.toColorList()
 
-    val apply: (ThemeColors) -> Unit = { colors ->
+    fun applyTheme(colors: List<Color>) {
+        val active = customThemes.firstOrNull { it.id == activeId }
         val saved = preferences.saveCustomTheme(
-            name = customThemes.firstOrNull { it.id == activeId }?.name ?: "Custom theme",
-            colors = colors.toArgbList(),
-            id = customThemes.firstOrNull { it.id == activeId }?.id ?: "preset",
+            name = active?.name ?: "Custom theme",
+            colors = colors.map { it.toArgb().toLong() },
+            id = active?.id ?: "preset",
         )
         preferences.setActiveCustomTheme(saved.id)
     }
@@ -368,54 +370,86 @@ fun ThemeStudioPage(
     Column(
         Modifier
             .fillMaxSize()
-            .background(effective.background)
+            .background(effective[3])
             .padding(contentPadding),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            androidx.compose.foundation.layout.Box
-            androidx.compose.material3.IconButton(onClick = onBack) { /* replaced below */ }
-        }
         Text(
-            "Theme Studio",
+            stringResource(R.string.theme_title),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
         )
         Text(
-            "Tap a preset to apply it, or edit a colour and apply that.",
+            stringResource(R.string.page_theme_summary),
             style = MaterialTheme.typography.bodySmall,
             color = InkDim,
-            modifier = Modifier.padding(horizontal = 20.dp),
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+        )
+
+        Text(
+            stringResource(R.string.theme_presets_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
         )
         LumaThemes.forEach { preset ->
             ThemeStudioRow(
-                name = "Luma",
-                colors = preset.colors,
+                name = stringResource(preset.nameRes),
+                color = preset.colors.primary,
                 selected = false,
-                onClick = { apply(preset.colors) },
+                onClick = { applyTheme(preset.colors.toColorList()) },
+            )
+        }
+
+        Text(
+            stringResource(R.string.theme_custom_themes_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
+        )
+        if (customThemes.isEmpty()) {
+            Text(
+                stringResource(R.string.theme_custom_themes_empty),
+                style = MaterialTheme.typography.bodySmall,
+                color = InkDim,
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
             )
         }
         customThemes.forEach { theme ->
             ThemeStudioRow(
                 name = theme.name,
-                colors = ThemeColors.fromArgbList(theme.colors),
+                color = ThemeColors.fromArgbList(theme.colors).primary,
                 selected = theme.id == activeId,
-                onClick = { apply(ThemeColors.fromArgbList(theme.colors)) },
+                onClick = { applyTheme(ThemeColors.fromArgbList(theme.colors).toColorList()) },
             )
         }
+
+        Text(
+            stringResource(R.string.theme_colours_title),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
+        )
+        val current = draft ?: effective
+        COLOR_LABELS.forEachIndexed { index, label ->
+            ThemeStudioColorRow(
+                label = label,
+                color = current[index],
+                onChange = { updated ->
+                    val base = draft ?: effective
+                    draft = base.mapIndexed { i, c -> if (i == index) updated else c }
+                },
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
 @Composable
 private fun ThemeStudioRow(
     name: String,
-    colors: ThemeColors,
+    color: Color,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -423,19 +457,46 @@ private fun ThemeStudioRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 20.dp, vertical = 14.dp),
+            .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
-            Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-            Text(
-                "Applied from the Theme Studio",
-                style = MaterialTheme.typography.bodySmall,
-                color = InkDim,
-            )
-        }
+        Box(modifier = Modifier.size(20.dp).background(color))
+        Spacer(modifier = Modifier.size(12.dp))
+        Text(
+            name,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.weight(1f),
+        )
         if (selected) {
-            Text("●", style = MaterialTheme.typography.bodyLarge, color = colors.primary)
+            Text("●", style = MaterialTheme.typography.bodyLarge, color = color)
         }
+    }
+}
+
+@Composable
+private fun ThemeStudioColorRow(
+    label: String,
+    color: Color,
+    onChange: (Color) -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 6.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Ink,
+        )
+        OutlinedTextField(
+            value = "#%06X".format(color.toArgb().and(0xFFFFFF)),
+            onValueChange = { raw ->
+                onChange(ThemeColors.fromHex(raw, color))
+            },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }

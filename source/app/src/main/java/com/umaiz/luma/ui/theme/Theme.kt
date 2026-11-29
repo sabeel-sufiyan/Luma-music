@@ -6,6 +6,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.State
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -26,6 +27,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.core.view.WindowCompat
 
 /**
@@ -68,10 +71,24 @@ val LocalLightTheme = staticCompositionLocalOf { false }
 fun LumaTheme(
     /** Dominant colour of the current artwork, or null before anything plays. */
     seed: Color? = null,
+    /** A saved custom theme, when the listener has applied one. */
+    custom: ThemeColors? = null,
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val base = seed ?: DefaultAccent
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val preferences = (context.applicationContext as? com.umaiz.luma.LumaApplication)?.preferences
+    val savedCustom by remember(preferences) {
+        preferences?.customThemes
+            ?: kotlinx.coroutines.flow.MutableStateFlow<List<com.umaiz.luma.data.SavedTheme>>(emptyList())
+    }.collectAsStateWithLifecycle()
+    val activeCustomId by remember(preferences) {
+        preferences?.activeCustomThemeId
+            ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    }.collectAsState()
+    val customTheme: ThemeColors? = savedCustom.firstOrNull { it.id == activeCustomId }?.let { ThemeColors.fromArgbList(it.colors) }
+
+    val base = custom?.primary ?: seed ?: DefaultAccent
     val accent = if (darkTheme) base.liftFor(DarkBase) else base.deepenFor(LightBase)
 
     // Animated so a track change slides the accent across instead of snapping,
@@ -81,48 +98,48 @@ fun LumaTheme(
     // Keyed on the accent: rebuilding a ColorScheme allocates dozens of colours
     // and invalidates every composable that reads MaterialTheme, so doing it on
     // each recomposition drags the whole tree along with the seek bar.
-    val scheme = remember(animatedAccent, darkTheme) {
+    val scheme = remember(animatedAccent, darkTheme, custom) {
         // The ink and the film are the two things that change side, and both are
         // read back out of the scheme everywhere else in the app: `Ink` is the
         // scheme's own onSurface, and the glass takes a white film whenever the
         // scheme's surface is a light colour. So this is the only place that
         // knows which way round the app is.
-        val ink = if (darkTheme) DarkInk else LightInk
+        val ink = custom?.text ?: if (darkTheme) DarkInk else LightInk
         val film = if (darkTheme) DarkFilm else LightFilm
         val filmStrong = if (darkTheme) DarkFilmStrong else LightFilmStrong
         if (darkTheme) {
             darkColorScheme(
                 primary = animatedAccent,
-                onPrimary = Color(0xFF0B0D10),
-                primaryContainer = film,
-                onPrimaryContainer = ink,
-                secondary = ink.copy(alpha = 0.66f),
+                onPrimary = custom?.background ?: Color(0xFF0B0D10),
+                primaryContainer = custom?.surface ?: film,
+                onPrimaryContainer = custom?.text ?: ink,
+                secondary = custom?.secondary ?: ink.copy(alpha = 0.66f),
                 // See the note above: the backdrop shows through this.
-                background = Color.Transparent,
-                onBackground = ink,
+                background = custom?.background ?: Color.Transparent,
+                onBackground = custom?.text ?: ink,
                 // Glass, not a card: a translucent film is what every surface in
                 // this design is made of, and the refraction on top of it comes
                 // from the backdrop library rather than from the colour.
-                surface = film,
-                onSurface = ink,
-                surfaceVariant = filmStrong,
-                onSurfaceVariant = ink.copy(alpha = 0.66f),
-                outlineVariant = Color.White.copy(alpha = 0.16f),
+                surface = custom?.surface ?: film,
+                onSurface = custom?.text ?: ink,
+                surfaceVariant = custom?.card ?: filmStrong,
+                onSurfaceVariant = custom?.textSecondary ?: ink.copy(alpha = 0.66f),
+                outlineVariant = custom?.unselected ?: Color.White.copy(alpha = 0.16f),
             )
         } else {
             lightColorScheme(
                 primary = animatedAccent,
-                onPrimary = Color(0xFFFFFFFF),
-                primaryContainer = film,
-                onPrimaryContainer = ink,
-                secondary = ink.copy(alpha = 0.66f),
-                background = Color.Transparent,
-                onBackground = ink,
-                surface = film,
-                onSurface = ink,
-                surfaceVariant = filmStrong,
-                onSurfaceVariant = ink.copy(alpha = 0.66f),
-                outlineVariant = Color.Black.copy(alpha = 0.14f),
+                onPrimary = custom?.background ?: Color(0xFFFFFFFF),
+                primaryContainer = custom?.surface ?: film,
+                onPrimaryContainer = custom?.text ?: ink,
+                secondary = custom?.secondary ?: ink.copy(alpha = 0.66f),
+                background = custom?.background ?: Color.Transparent,
+                onBackground = custom?.text ?: ink,
+                surface = custom?.surface ?: film,
+                onSurface = custom?.text ?: ink,
+                surfaceVariant = custom?.card ?: filmStrong,
+                onSurfaceVariant = custom?.textSecondary ?: ink.copy(alpha = 0.66f),
+                outlineVariant = custom?.unselected ?: Color.Black.copy(alpha = 0.14f),
             )
         }
     }
