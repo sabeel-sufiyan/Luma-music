@@ -665,6 +665,7 @@
     <string name="theme_custom_themes_title">Your themes</string>
     <string name="theme_custom_themes_empty">No custom themes yet: pick a preset and edit it, and it will be saved here.</string>
     <string name="theme_colours_title">Colours</string>
+    <string name="theme_apply">Apply theme</string>
     <string name="theme_system">Same as the phone</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
